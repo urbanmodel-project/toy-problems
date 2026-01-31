@@ -136,7 +136,7 @@ void UrbanDataAllocator::allocate_all_views() {
 }
 
 template <typename ViewType>
-void print_view_1d(const ViewType &view, const std::string &name = "") {
+void PrintView1d(const ViewType &view, const std::string &name = "") {
   auto h_view = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), view);
   std::cout << name << ":\n";
   for (std::size_t i = 0; i < h_view.extent(0); ++i) {
@@ -163,7 +163,7 @@ void UrbanDataAllocator::initialize_canyon_geometry() {
   Kokkos::deep_copy(CanyonHwr, CanyonHwrH);
 
   if (0)
-    print_view_1d(CanyonHwr, "CanyonHwr");
+    PrintView1d(CanyonHwr, "CanyonHwr");
 
   Kokkos::parallel_for(
       "ComputingViewFactors", N_LUN, KOKKOS_CLASS_LAMBDA(const int c) {

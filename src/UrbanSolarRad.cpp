@@ -111,7 +111,7 @@ void NetSolarWall::ComputeRefRadByComponent(RadIndices idx, Real InRad,
 }
 
 template <typename ViewType>
-void print_view_1d(const ViewType &view, const std::string &name = "") {
+void PrintView1d(const ViewType &view, const std::string &name = "") {
   auto h_view = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), view);
   std::cout << name << " = [";
   for (std::size_t i = 0; i < h_view.extent(0); ++i) {
@@ -123,7 +123,7 @@ void print_view_1d(const ViewType &view, const std::string &name = "") {
 }
 
 template <typename ViewType>
-void print_view_2d(const ViewType &view, const std::string &name = "") {
+void PrintView2d(const ViewType &view, const std::string &name = "") {
   auto h_view = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), view);
   std::cout << name << " (" << h_view.extent(0) << "x" << h_view.extent(1)
             << "):\n";
@@ -135,7 +135,7 @@ void print_view_2d(const ViewType &view, const std::string &name = "") {
 }
 
 template <typename ViewType>
-void print_view_3d(const ViewType &view, const std::string &name = "") {
+void PrintView3d(const ViewType &view, const std::string &name = "") {
   auto h_view = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(), view);
   std::cout << name << " (" << h_view.extent(0) << "x" << h_view.extent(1)
             << "x" << h_view.extent(2) << "):\n";
@@ -166,7 +166,7 @@ void UrbanAlbedo::setSolarInputs() {
   Kokkos::deep_copy(Coszen, CoszenH);
 
   if (0)
-    print_view_1d(Coszen);
+    PrintView1d(Coszen);
 }
 
 void UrbanAlbedo::computeIncidentRadiation() {
@@ -232,11 +232,11 @@ void UrbanAlbedo::computeIncidentRadiation() {
 
   if (0) {
     printf("data_bundle.ShadeWall.DownwellingShortRad\n");
-    print_view_3d(data_bundle.ShadedWall.DownwellingShortRad);
+    PrintView3d(data_bundle.ShadedWall.DownwellingShortRad);
     printf("data_bundle.SunlitWall.DownwellingShortRad\n");
-    print_view_3d(data_bundle.SunlitWall.DownwellingShortRad);
+    PrintView3d(data_bundle.SunlitWall.DownwellingShortRad);
     printf("data_bundle.CombinedRoad.DownwellingShortRad\n");
-    print_view_3d(data_bundle.CombinedRoad.DownwellingShortRad);
+    PrintView3d(data_bundle.CombinedRoad.DownwellingShortRad);
   }
 }
 
@@ -342,9 +342,9 @@ void UrbanAlbedo::computeCombinedAlbedo() {
       });
 
   if (0) {
-    print_view_3d(data_bundle.Roof.AlbedoWithSnowEffects);
-    print_view_3d(data_bundle.ImperviousRoad.AlbedoWithSnowEffects);
-    print_view_3d(data_bundle.PerviousRoad.AlbedoWithSnowEffects);
+    PrintView3d(data_bundle.Roof.AlbedoWithSnowEffects);
+    PrintView3d(data_bundle.ImperviousRoad.AlbedoWithSnowEffects);
+    PrintView3d(data_bundle.PerviousRoad.AlbedoWithSnowEffects);
   }
 }
 
@@ -525,7 +525,7 @@ void UrbanAlbedo::computeNetSolar() {
       });
 
   if (0) {
-    print_view_3d(data_bundle.CombinedRoad.DownwellingShortRad);
+    PrintView3d(data_bundle.CombinedRoad.DownwellingShortRad);
   }
 }
 
