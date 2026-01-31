@@ -2,3 +2,4 @@ build*
 *workspace
 *.mod
 *.sh
+.clang-tidy.local

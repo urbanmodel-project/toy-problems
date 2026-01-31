@@ -1,0 +1,46 @@
+Checks: >
+  -*,
+  readability-identifier-naming,
+  modernize-use-nullptr,
+  modernize-use-override,
+  performance-for-range-copy,
+  performance-unnecessary-copy-initialization,
+  performance-move-const-arg,
+  bugprone-suspicious-semicolon,
+  bugprone-unused-return-value,
+  bugprone-integer-division,
+  readability-const-return-type,
+  readability-simplify-boolean-expr
+
+CheckOptions:
+  # Use CamelCase for types (classes, structs, enums, type aliases)
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumCase
+    value: CamelCase
+  - key: readability-identifier-naming.TypeAliasCase
+    value: CamelCase
+
+  # Use CamelCase for functions and methods
+  - key: readability-identifier-naming.FunctionCase
+    value: CamelCase
+  - key: readability-identifier-naming.MethodCase
+    value: CamelCase
+
+  # Allow any naming for variables, parameters, and constants
+  # (by not specifying a case, clang-tidy won't check them)
+
+  # Ignore HPC framework prefixes
+  - key: readability-identifier-naming.IgnoredRegexp
+    value: '(^KOKKOS_|^MPI_|^PETSC_|^CUDA_|^HIP_|^__|^_)'
+
+# NOTE: Machine-specific compiler paths may be needed below
+# On systems where clang can't find the C++ standard library headers,
+# add ExtraArgs with -isystem paths. For example:
+# ExtraArgs:
+#   - '-isystem'
+#   - '/usr/include/c++/11'
+#   - '-isystem'
+#   - '/usr/include/x86_64-linux-gnu/c++/11'

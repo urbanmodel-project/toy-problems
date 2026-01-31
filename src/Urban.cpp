@@ -15,7 +15,7 @@
 
 using namespace URBANXX;
 
-static void urban_log(_p_UrbanType *h, int level, const char *msg) {
+static void UrbanLog(_p_UrbanType *h, int level, const char *msg) {
   if (h && h->logger)
     h->logger(level, msg, h->logger_ud);
 }
@@ -89,14 +89,14 @@ UrbanErrorCode UrbanInitialize(UrbanType handle) {
     handle->albedo = std::make_unique<UrbanAlbedo>(handle->bundle);
     handle->longwave = std::make_unique<UrbanLongwave>(handle->bundle);
     handle->fluxes = std::make_unique<UrbanSurfaceFluxes>(handle->bundle);
-    urban_log(handle, 1, "Urban initialized");
+    UrbanLog(handle, 1, "Urban initialized");
     return URBAN_SUCCESS;
   } catch (...) {
     return URBAN_ERR_INTERNAL;
   }
 }
 
-static void copy_1d_to_dual(const UrbanArrayD &arr, HostArray1DR8 &host,
+static void Copy1dToDual(const UrbanArrayD &arr, HostArray1DR8 &host,
                             Array1DR8 &dev) {
   if (!arr.data)
     return;
@@ -134,18 +134,18 @@ UrbanErrorCode UrbanSetInputs(UrbanType handle, const UrbanInputs *in) {
     }
 
     // Longwave downwelling
-    copy_1d_to_dual(in->longwave_down, handle->bundle.input.DownwellingLongRadH,
+    Copy1dToDual(in->longwave_down, handle->bundle.input.DownwellingLongRadH,
                     handle->bundle.input.DownwellingLongRad);
     // Air temperature
-    copy_1d_to_dual(in->air_temp, handle->bundle.input.ForcTempH,
+    Copy1dToDual(in->air_temp, handle->bundle.input.ForcTempH,
                     handle->bundle.input.ForcTemp);
     // Wind speed (map to U, set V=0)
-    copy_1d_to_dual(in->wind_speed, handle->bundle.input.ForcWindUH,
+    Copy1dToDual(in->wind_speed, handle->bundle.input.ForcWindUH,
                     handle->bundle.input.ForcWindU);
     Kokkos::deep_copy(handle->bundle.input.ForcWindV,
                       handle->bundle.input.ForcWindVH);
 
-    urban_log(handle, 1, "Inputs set");
+    UrbanLog(handle, 1, "Inputs set");
     return URBAN_SUCCESS;
   } catch (...) {
     return URBAN_ERR_INTERNAL;
@@ -169,10 +169,10 @@ UrbanErrorCode UrbanStep(UrbanType handle) {
 
     handle->fluxes->computeSurfaceFluxes();
 
-    urban_log(handle, 1, "Step completed");
+    UrbanLog(handle, 1, "Step completed");
     return URBAN_SUCCESS;
   } catch (const std::runtime_error &e) {
-    urban_log(handle, 0, e.what());
+    UrbanLog(handle, 0, e.what());
     return URBAN_ERR_INVALID_ARGUMENT;
   } catch (...) {
     return URBAN_ERR_INTERNAL;
@@ -214,7 +214,7 @@ UrbanErrorCode UrbanGetOutputs(UrbanType handle, UrbanOutputs *out) {
         out->surface_flux.data[i] = static_cast<double>(host(i));
     }
 
-    urban_log(handle, 1, "Outputs retrieved");
+    UrbanLog(handle, 1, "Outputs retrieved");
     return URBAN_SUCCESS;
   } catch (...) {
     return URBAN_ERR_INTERNAL;
